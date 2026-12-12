@@ -133,6 +133,10 @@ def run(root, timeline, stage):
     check_sentences(d)
     check_srt((root / d["subtitle_file"]).read_text(encoding="utf-8"), d["subtitles"], n)
     if stage >= 5:
+        import runpy
+        pace = runpy.run_path(str(Path(__file__).with_name("check_pace.py")))
+        qa = root / "qa"
+        pace["run"](root, timeline, qa/"pace_plan.json", qa/"pace_report.json", qa/"pace_review.json")
         check_shots(json.loads((root / "qa/timings.json").read_bytes()), d, stage)
     print(f"PASS stage {stage} | {n} samples/channel | {d['total_frames']} frames | "
           f"{d['sentence_count']} sentences | {d['subtitle_count']} cues")

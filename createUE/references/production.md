@@ -64,3 +64,5 @@ python scripts/check_timeline.py "本期目录" --stage 6
 ```
 
 脚本按中篇的字段约定工作。旧工程先把别名映射到临时副本再查，禁止为了通过检查改写锁稿或实测值。退出码非零要定位原始差异。它不渲染，也不代替终检。
+
+从 3.0.1 起，第四步还需按 [语速验收](pace.md) 运行 check_pace.py。第五、六步预检和第七步复查所用的 qa/pace_plan.json 与 qa/pace_review.json 必须对应当前母带和时间轴。第七步开渲前重跑第六步预检。
