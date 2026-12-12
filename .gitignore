@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env*
+*.wav
+*.mp4
+*.wpix
+*.utrace
+*.srt
+qa/
+node_modules/
+build/
+stills/
+*.zip
